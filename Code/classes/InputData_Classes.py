@@ -15,7 +15,7 @@
 # from InputData_Classes import InputData_Classes
 
 
-# In[10]:
+# In[17]:
 
 
 # InputData_Classes
@@ -483,8 +483,11 @@ class InputData_Classes:
             "Test": {"folder": "Simulation_Test", "case": "TRACER", "UTC_offset": -5, "domainSubsetBounds": {}}, #testing
             "1":    {"folder": "Simulation_1",    "case": "TRACER", "UTC_offset": -5, "domainSubsetBounds": {}}, #unsuccessful
             "2":    {"folder": "Simulation_2",    "case": "DYNAMO", "UTC_offset": +5, "domainSubsetBounds": {},
+                     "initialTimeLT": 19 + 35/60, #14:35 UTC start + 5 h (for lagrangianData)
                      "postprocessedDirectory": "/home/air673/koa_scratch/3.Moist-Preconditioning-Project/Simulation_2/"}, #control
-            "3":    {"folder": "Simulation_3",    "case": "DYNAMO", "UTC_offset": +5, "domainSubsetBounds": {}}, #forced
+            "3":    {"folder": "Simulation_3",    "case": "DYNAMO", "UTC_offset": +5, "domainSubsetBounds": {},
+                     "initialTimeLT": 19 + 35/60, #14:35 UTC start + 5 h (for lagrangianData)
+                     "postprocessedDirectory": "/home/air673/koa_scratch/3.Moist-Preconditioning-Project/Simulation_3/"}, #forced
         }
 
         @staticmethod
@@ -512,6 +515,7 @@ class InputData_Classes:
                     "filePattern": "cm1out_pdata.nc",
                     "coordNames": ("time",),
                     "initialTimeAttrs": timeAttrs,
+                    **({"initialTimeLT": sim["initialTimeLT"]} if "initialTimeLT" in sim else {}),
                     "case": sim["case"],
                     "postprocessedDirectory": sim.get("postprocessedDirectory"),
                 },
@@ -909,5 +913,5 @@ class InputData_Classes:
 #                                           verbose=False)
 
 # InputData = InputData_Classes.Model_InputData_Class(pathResolverKwargs={"inputDirectory": DatabaseManager.inputDirectory, 
-#                                                                         "simulationLabel": "1"},applyDomainSubset=True)
+#                                                                         "simulationLabel": "3",})
 
